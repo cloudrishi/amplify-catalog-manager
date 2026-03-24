@@ -1,0 +1,412 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────────── */
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #ddd;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  color: #232f3e;
+}
+
+.signout-btn {
+  background-color: #232f3e;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.signout-btn:hover { background-color: #16212e; }
+
+/* ─── Breadcrumb ─────────────────────────────────────────────────────────── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.crumb {
+  background: none;
+  border: none;
+  color: #146eb4;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.crumb:hover { background-color: #eef2f7; }
+
+.crumb-active {
+  color: #232f3e;
+  font-weight: 600;
+  cursor: default;
+}
+
+.crumb-active:hover { background: none; }
+
+.crumb-sep {
+  color: #999;
+  font-size: 1.1rem;
+}
+
+/* ─── Toast ──────────────────────────────────────────────────────────────── */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  animation: slideIn 0.3s ease;
+}
+
+.toast span { font-size: 1.2rem; font-weight: bold; flex-shrink: 0; }
+.toast p { font-size: 0.9rem; flex-grow: 1; }
+.toast-success { background-color: #1a7a4a; }
+.toast-error { background-color: #d32f2f; }
+
+.toast-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.toast-close:hover { opacity: 0.7; }
+
+@keyframes slideIn {
+  from { transform: translateX(110%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ─── Loading ────────────────────────────────────────────────────────────── */
+.loading {
+  text-align: center;
+  padding: 60px 0;
+  color: #666;
+}
+
+/* ─── Form Card ──────────────────────────────────────────────────────────── */
+.form-card {
+  background: white;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-card h3 {
+  margin-bottom: 16px;
+  color: #232f3e;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.form-group input {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #146eb4;
+  box-shadow: 0 0 0 2px rgba(20,110,180,0.2);
+}
+
+.form-group input.input-error { border-color: #d32f2f; }
+
+.error-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #d32f2f;
+}
+
+/* ── Form Buttons ────────────────────────────────────────────────────────── */
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-primary {
+  flex: 1;
+  background-color: #146eb4;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-primary:hover:not(:disabled) { background-color: #0f5a94; }
+.btn-primary:disabled { background-color: #aaa; cursor: not-allowed; }
+
+.btn-secondary {
+  background-color: #e0e0e0;
+  color: #333;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-secondary:hover { background-color: #ccc; }
+
+/* ─── SKU Attributes Input ───────────────────────────────────────────────── */
+.attr-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.attr-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.attr-input-key {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.attr-input-value {
+  flex: 1.5;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.attr-input-key:focus,
+.attr-input-value:focus {
+  outline: none;
+  border-color: #146eb4;
+  box-shadow: 0 0 0 2px rgba(20,110,180,0.2);
+}
+
+.btn-attr-add {
+  background-color: #146eb4;
+  color: white;
+  border: none;
+  width: 36px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-attr-add:hover { background-color: #0f5a94; }
+
+/* Attribute Tags (in form) */
+.attr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.attr-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #eef2f7;
+  border: 1px solid #ddd;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  color: #333;
+}
+
+.attr-tag-remove {
+  background: none;
+  border: none;
+  color: #d32f2f;
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+.attr-tag-remove:hover { opacity: 0.7; }
+
+/* Attribute Badges (on SKU cards — read-only) */
+.attr-badge {
+  display: inline-block;
+  background-color: #eef2f7;
+  color: #146eb4;
+  font-size: 0.78rem;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+/* ─── Card Grid ──────────────────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.empty-text {
+  color: #888;
+  font-style: italic;
+  grid-column: 1 / -1;
+}
+
+/* ─── Catalog Card ───────────────────────────────────────────────────────── */
+.catalog-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.catalog-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+
+/* Clickable body — drills into next level */
+.catalog-card-body {
+  padding: 18px 18px 12px;
+  cursor: pointer;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.catalog-card-body:hover { background-color: #f7f9fc; }
+
+.catalog-card-body h4 {
+  font-size: 1.05rem;
+  color: #232f3e;
+}
+
+.card-desc {
+  color: #666;
+  font-size: 0.88rem;
+}
+
+.card-price {
+  color: #146eb4;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.card-drill {
+  color: #146eb4;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ─── SKU Card (no drill, so slightly different layout) ──────────────────── */
+.sku-card .sku-card-body {
+  padding: 18px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sku-card .sku-card-body h4 {
+  font-size: 1.05rem;
+  color: #232f3e;
+}
+
+.sku-stock {
+  color: #555;
+  font-size: 0.88rem;
+}
+
+.price-inherited {
+  color: #999;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* ─── Card Action Buttons ────────────────────────────────────────────────── */
+.card-actions {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid #eee;
+}
+
+.btn-edit,
+.btn-delete {
+  flex: 1;
+  border: none;
+  padding: 9px 0;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+.btn-edit { background-color: #146eb4; }
+.btn-edit:hover { background-color: #0f5a94; }
+
+.btn-delete { background-color: #d32f2f; }
+.btn-delete:hover { background-color: #b71c1c; }
